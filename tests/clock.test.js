@@ -61,3 +61,22 @@ test('monotonic clock ignores wall-clock changes and rejects backward sync', () 
   assert.equal(clock.now(), 1_600);
   assert.equal(clock.sync(2_000), 2_000);
 });
+
+test('default monotonic source preserves the performance receiver and advances', () => {
+  const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'performance');
+  let ticks = 50;
+  const mockedPerformance = {
+    now() {
+      assert.equal(this, mockedPerformance, 'performance.now must be called as a method');
+      return ticks;
+    },
+  };
+  Object.defineProperty(globalThis, 'performance', { configurable: true, writable: true, value: mockedPerformance });
+  try {
+    const clock = createMonotonicClock({ wallNow: () => 1_000 });
+    ticks += 125;
+    assert.equal(clock.now(), 1_125);
+  } finally {
+    Object.defineProperty(globalThis, 'performance', descriptor);
+  }
+});
