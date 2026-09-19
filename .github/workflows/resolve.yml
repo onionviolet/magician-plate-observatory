@@ -1,0 +1,52 @@
+name: Resolve magician incident
+
+on:
+  workflow_dispatch:
+    inputs:
+      completed_at:
+        description: ISO 8601 completion timestamp with an explicit timezone, for example 2026-09-19T06:49:19Z
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  resolve-and-deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify site before resolution
+        run: npm test && npm run check
+      - name: Validate and record resolution
+        env:
+          COMPLETED_AT: ${{ inputs.completed_at }}
+        run: node scripts/resolve.mjs
+      - name: Commit resolution
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/incident.json
+          git diff --cached --quiet || git commit -m "Resolve magician incident"
+          git push origin HEAD:main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

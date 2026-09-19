@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151a16">
+  <meta name="description" content="The Plate Observatory: an unnecessarily serious live counter of how long it has been since The Magician finished a plate of food.">
+  <meta property="og:title" content="The Magician · The Plate Observatory">
+  <meta property="og:description" content="The food has not disappeared. The clock continues.">
+  <meta property="og:type" content="website">
+  <title>The Magician · The Plate Observatory</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the counter</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="The Plate Observatory home"><span class="brand-mark" aria-hidden="true">◉</span><span>THE PLATE<br>OBSERVATORY</span></a>
+      <nav aria-label="Main navigation"><a href="#telemetry">Telemetry</a><button class="text-button" data-open="protocol">The protocol <span aria-hidden="true">↗</span></button></nav>
+      <span class="header-status"><span class="status-dot"></span> <span id="header-state">OBSERVATION ACTIVE</span></span>
+    </header>
+
+    <main id="main">
+      <div class="incident-bar"><span>INCIDENT <b>MP–001</b></span><span>DEPARTMENT OF UNFINISHED BUSINESS</span><span id="utc-clock">UTC CLOCK CONNECTING</span></div>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="mini-rule"></span> AN ONGOING DISAPPEARING-ACT FAILURE</p>
+          <h1 id="hero-title">The Magician.<br><span>The plate remains.</span></h1>
+          <p class="hero-description" id="hero-description">A real-time record of how long it has been since<br class="desktop-break"> The Magician finished a plate of food.</p>
+          <div class="hero-tag"><span class="status-dot"></span><span id="hero-tag">The clock is running. The fork is available.</span></div>
+        </div>
+        <div class="plate-scene" aria-hidden="true">
+          <div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div>
+          <span class="orbit-label label-top">SUBJECT: ONE (1) PLATE</span>
+          <svg class="plate-drawing" viewBox="0 0 360 300" fill="none">
+            <defs><radialGradient id="dish"><stop stop-color="#faf8ec"/><stop offset=".68" stop-color="#e4e3d5"/><stop offset=".76" stop-color="#f5f3e8"/><stop offset="1" stop-color="#c9ccba"/></radialGradient><filter id="shadow"><feDropShadow dx="0" dy="15" stdDeviation="12" flood-opacity=".25"/></filter></defs>
+            <g transform="rotate(-12 180 150)" filter="url(#shadow)">
+              <circle cx="180" cy="150" r="103" fill="url(#dish)"/>
+              <circle cx="180" cy="150" r="91" stroke="#b4baa6" stroke-width="1"/>
+              <circle cx="180" cy="150" r="73" stroke="#c3c5b2" stroke-width="1.5"/>
+              <path d="M153 120q15-16 29 1t27 0" stroke="#b39458" stroke-width="5" stroke-linecap="round"/>
+              <path d="M165 130q-10 14 2 21t-7 19" stroke="#ccaf65" stroke-width="5" stroke-linecap="round"/>
+              <path d="M178 125q19 2 13 17t13 13" stroke="#d1b475" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="211" cy="180" rx="8" ry="5" fill="#65844b" transform="rotate(-30 211 180)"/>
+              <ellipse cx="223" cy="170" rx="5" ry="9" fill="#82994f" transform="rotate(20 223 170)"/>
+              <circle cx="150" cy="183" r="4" fill="#b98756"/><circle cx="180" cy="188" r="2" fill="#ab824f"/>
+              <path d="m144 153 4 3m65-44 3 2" stroke="#ab824f" stroke-width="3" stroke-linecap="round"/>
+              <path d="M49 64v36q0 14 11 15v116M60 62v42M71 64v36q0 14-11 15" stroke="#cad0b8" stroke-width="4" stroke-linecap="round"/>
+              <path d="M302 64q-14 12-14 53v26h11v87" stroke="#cad0b8" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <path d="M225 185h58l20 20" stroke="#c9f77a" stroke-width="1"/><circle cx="225" cy="185" r="3" fill="#c9f77a"/>
+          </svg>
+          <span class="plate-caption">ILLUSTRATION · NOT LIVE SURVEILLANCE</span>
+          <span class="specimen-label">RESIDUAL MATERIAL<br><b>STILL VERY MUCH HERE*</b></span>
+        </div>
+      </section>
+
+      <section class="counter-panel" aria-labelledby="counter-label">
+        <div class="counter-heading"><h2 id="counter-label">TIME SINCE THE LAST FINISHED PLATE</h2><span class="live-chip" id="live-chip"><span class="status-dot"></span> LIVE COUNTER</span></div>
+        <div class="count-layout">
+          <div class="day-count"><span class="at-least" id="qualifier">AT LEAST</span><div class="big-count"><span id="days">---</span><span class="days-label">days</span></div></div>
+          <div class="subday" aria-label="Additional elapsed time"><div><b id="hours">--</b><span>HOURS</span></div><i>:</i><div><b id="minutes">--</b><span>MINUTES</span></div><i>:</i><div><b id="seconds">--</b><span>SECONDS</span></div><div class="fraction"><b id="milliseconds">---</b><span>MS†</span></div></div>
+        </div>
+        <div class="counter-bottom"><p><span class="tiny-cross">+</span><span id="start-note">Loading the incident record…</span></p><button class="text-button" data-open="methodology">How we count <span aria-hidden="true">↗</span></button></div>
+        <p class="sr-only" id="accessible-counter" role="timer" aria-live="off">Loading elapsed time.</p>
+        <noscript><p class="noscript-note">JavaScript is needed for the live counter. The conservative start is September 16, 2026 at 06:49:19 UTC, based on a report of 3–4 days. <a href="./incident.json">Read the incident record.</a></p></noscript>
+      </section>
+
+      <div class="ticker-band" aria-hidden="true"><span>NO TRICKS.</span><span class="ticker-star">✳</span><span>NO SHORTCUTS.</span><span class="ticker-star">✳</span><span>JUST ELAPSED TIME.</span><span class="ticker-star">✳</span><span>PLEASE FINISH THE PLATE.</span><span class="ticker-star">✳</span></div>
+
+      <section class="telemetry-section" id="telemetry" aria-labelledby="telemetry-heading">
+        <div class="section-heading"><h2 id="telemetry-heading">A disproportionate amount of telemetry.</h2><span>ONE VERY ORDINARY PROBLEM.</span></div>
+        <div class="telemetry-grid">
+          <article class="data-card"><div class="card-label"><h3>THE ACCUMULATION</h3><span aria-hidden="true">↗</span></div><p class="metric"><span id="total-seconds">---</span> <small>s</small></p><p class="card-description">Perfectly good seconds since a clean plate.</p><div class="mini-chart" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><p class="card-footnote">ELAPSED TIME ONLY GOES ONE WAY.</p></article>
+          <article class="data-card"><div class="card-label"><h3>THE NEXT MILESTONE</h3><span aria-hidden="true">◎</span></div><p class="metric"><span id="milestone-days">7</span> <small>days</small></p><p class="card-description" id="milestone-label">One week. An avoidable anniversary.</p><div class="progress-track" role="progressbar" aria-label="Progress to next milestone" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="milestone-progress"><span></span></div><div class="progress-labels"><span id="milestone-percent">0% COMPLETE</span><span id="milestone-remaining">CALCULATING</span></div></article>
+          <article class="data-card status-card"><div class="card-label"><h3>THE OFFICIAL POSITION</h3><span class="status-dot"></span></div><p class="position" id="position">Unresolved<span>.</span></p><p class="card-description" id="position-description">No clean-plate update has been recorded.<br>The observatory remains open.</p><button class="protocol-link" data-open="protocol">What would resolve this? <span aria-hidden="true">↗</span></button></article>
+        </div>
+      </section>
+
+      <section class="record-section" aria-labelledby="record-heading">
+        <div class="record-intro"><p class="eyebrow">FOR THE RECORD</p><h2 id="record-heading">Extraordinary claims.<br>Ordinary tableware.</h2><p>Making food disappear is supposed to be<br>the easy part of being a magician.</p><button class="export-button" id="export-record">↓ &nbsp; Export incident report <span>.JSON</span></button></div>
+        <ol class="event-log">
+          <li><span class="event-dot muted"></span><div><span class="event-kicker">THE LAST KNOWN SUCCESS · APPROXIMATE</span><h3 id="reported-range">September 15–16, 2026</h3><p>Reported as “3 or 4 days ago.” We use the later boundary so the counter stays conservative.</p></div><span class="event-number">01</span></li>
+          <li><span class="event-dot"></span><div><span class="event-kicker">OBSERVATORY ESTABLISHED</span><h3 id="reported-date">September 19, 2026</h3><p>A fixed UTC starting point. An excessive dashboard. A completely achievable objective.</p></div><span class="event-number">02</span></li>
+          <li><span class="event-dot pulse"></span><div><span class="event-kicker" id="current-event-kicker">PRESENT STATUS</span><h3 id="current-event">Awaiting the grand finale.</h3><p id="current-event-description">The count continues between visits. Closing this tab does not finish the food.</p></div><span class="event-number">03</span></li>
+        </ol>
+      </section>
+      <aside class="closing-note"><span aria-hidden="true">✳</span><p id="closing-copy">The only disappearing act we’re waiting for.</p><span class="closing-tag">ONE PLATE. ZERO EXCUSES.*</span></aside>
+    </main>
+    <footer><div><b>THE PLATE OBSERVATORY</b><span>Unnecessarily engineered. Mathematically straightforward.</span></div><div class="footer-links"><button class="text-button" data-open="methodology">Methodology</button><a href="https://github.com/onionviolet/magician-plate-observatory" target="_blank" rel="noopener noreferrer">Source code ↗</a></div><p>* A very elaborate joke, based on a reported date. No actual plate surveillance. † Milliseconds show the animation, not the accuracy of the original report.</p><p class="clock-health" id="clock-health">Clock: connecting. Baseline: approximate. Commitment: excessive.</p></footer>
+  </div>
+
+  <dialog id="methodology" aria-labelledby="methodology-title"><div class="dialog-top"><span class="eyebrow">TECHNICAL APPENDIX / 001</span><button class="dialog-close" aria-label="Close methodology">×</button></div><h2 id="methodology-title">The math is the serious part.</h2><p>The starting date was reported as “3 or 4 days ago” on September 19, 2026. We anchor to three days before that report, the conservative end of the window. “At least” reflects that uncertainty.</p><dl><dt>Conservative start</dt><dd id="method-start">2026-09-16T06:49:19Z</dd><dt>Earliest reported boundary</dt><dd id="method-earliest">2026-09-15T06:49:19Z</dd><dt>Formula</dt><dd>elapsed = current time − conservative start</dd><dt>Clock source</dt><dd id="method-clock">Initializing…</dd></dl><p>One day means 86,400 seconds. UTC avoids daylight-saving surprises. The clock uses elapsed timestamps, so it catches up after sleep or a closed tab. While this page is open, the display never moves backward.</p><p>We attempt to calibrate against the site’s HTTP Date header every minute while the page is visible. If that fails, your device clock is the fallback. Network time is approximate to seconds; the original report is approximate to a day. The millisecond display is theater.</p><p>An owner-recorded clean plate freezes this incident at the reported completion time. Refreshes check for updates; active tabs recheck every minute. The source record lives in Git, not your browser.</p><a class="inline-link" href="./incident.json" target="_blank" rel="noopener">Read the source record ↗</a></dialog>
+
+  <dialog id="protocol" aria-labelledby="protocol-title"><div class="dialog-top"><span class="eyebrow">RESOLUTION PROTOCOL / 001</span><button class="dialog-close" aria-label="Close protocol">×</button></div><h2 id="protocol-title">A surprisingly short protocol.</h2><ol class="protocol-steps"><li>Finish a plate of food.</li><li>Tell the keeper of this observatory when it happened.</li><li>The keeper records the completion. The counter freezes. History is preserved.</li></ol><p>Only someone with write access to the repository can record a resolution. This public page cannot reset the clock. We have, somehow, implemented access control for dinner.</p><a class="dialog-action" href="https://github.com/onionviolet/magician-plate-observatory/actions/workflows/resolve.yml" target="_blank" rel="noopener noreferrer">Record a clean plate on GitHub ↗</a><p class="dialog-small">Repository keeper: choose “Run workflow” and enter the completion timestamp with its timezone, for example 2026-09-19T19:30:00-04:00. An already resolved incident cannot be overwritten by this workflow.</p></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
