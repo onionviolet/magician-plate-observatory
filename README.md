@@ -1,47 +1,60 @@
 # The Plate Observatory
 
-Disproportionate infrastructure for one unfinished plate.
+A live counter for how long it has been since The Magician finished a plate of food. **The start time is an estimate, and I'm running a proper observatory on a joke.**
 
-**Live site:** https://onionviolet.github.io/magician-plate-observatory/
+Live at https://onionviolet.github.io/magician-plate-observatory/
 
-The counter tracks how long it has been since **The Magician** finished a plate of food. The original report was “3 or 4 days ago,” received on September 19, 2026. The primary display uses the conservative three-day bound, September 16, 2026 at 06:49:19 UTC, and labels it **at least**. The underlying time of day is an anchor for the estimate, not a verified meal timestamp.
+![The counter, at 74 days and climbing](docs/assets/screenshot.png)
 
-## Excessively serious features
+## Huh?
 
-- Live days, hours, minutes, seconds, and entirely theatrical milliseconds.
-- UTC timestamps, monotonic in-session elapsed time, same-origin HTTP Date calibration, and automatic catch-up after a closed tab.
-- Milestone forecasts, incident chronology, JSON report exports, reduced-motion support, responsive layout, accessible dialogs, and a source record under version control.
-- Owner-only resolution through GitHub Actions, with timestamp validation and automatic redeployment. No public reset button.
-- Zero runtime dependencies, no tracking, no third-party requests, no database, and no paid hosting.
+The Magician reported that their last finished plate was "3 or 4 days ago," on September 19, 2026. I thought that deserved better than a group chat message, so it's a static site with a counter, a milestone forecast and a very serious tone. It's for anyone who wants to watch the plate situation develop, and mostly for The Magician, who knows what they did.
+
+## The fun parts
+
+- The main number says **at least**, because the report was "3 or 4 days," so it counts from the conservative three-day bound. The time of day is just an anchor, and the site says so.
+- It keeps counting after you close the tab: the elapsed time comes from timestamps, not from a timer that has to stay open.
+- It syncs against the HTTP `Date` header of its own server, falls back to your device clock if that fails, and never lets a clock correction make the counter run backward.
+- Milestone forecasts, an incident chronology and a JSON export of the record. There is also a milliseconds field, which is pure theater.
+- There is no reset button. The only way to end the incident is an owner-only GitHub Actions workflow that validates the timestamp, commits it and redeploys the site. Future, malformed, pre-report and duplicate resolutions are refused.
+- Once resolved, the page freezes the final duration and switches to a resolved state. Tabs that are already open notice within a minute.
+- No dependencies, no tracking, no third-party requests, no database, no paid hosting.
+
+## How?
+
+`site/incident.json` is the whole database. `site/clock.js` does the date math, `site/app.js` renders it, and `scripts/resolve.mjs` is what the resolve workflow runs. GitHub Pages serves only the `site/` folder, after tests and a schema check pass.
+
+## Run it
+
+You need Node 24 or later and Python 3. Nothing to install.
+
+1. Run the checks:
+
+   ```sh
+   npm test
+   npm run check
+   ```
+
+2. Serve the site and open http://localhost:4173:
+
+   ```sh
+   npm run serve
+   ```
 
 ## Record a clean plate
 
-1. Open [Resolve magician incident](https://github.com/onionviolet/magician-plate-observatory/actions/workflows/resolve.yml).
-2. Choose **Run workflow** on `main`.
-3. Enter when the plate was finished as an ISO timestamp with timezone, such as `2026-09-19T19:30:00-04:00`.
+1. Open the [Resolve magician incident](https://github.com/onionviolet/magician-plate-observatory/actions/workflows/resolve.yml) workflow.
+2. Click **Run workflow** on `main`.
+3. Enter when the plate was finished as an ISO timestamp with a timezone, like `2026-09-19T19:30:00-04:00`.
 
-The workflow refuses future, malformed, pre-report, or duplicate resolutions. It commits the completion time and deploys the site itself because commits from `GITHUB_TOKEN` do not trigger another push workflow. The public display freezes the completed incident, preserves the duration, and shows a resolved state. Already-open tabs check for the new record every minute while visible.
+To fix the approximate start later, edit `site/incident.json` in a normal commit. Keep `earliestStartAt <= startAt <= reportedAt`, and update the explanatory text on the page too.
 
-The workflow was statically reviewed; an actual resolution should only be run when the plate is finished. To correct the approximate start later, update `site/incident.json` through a reviewed Git commit, preserving `earliestStartAt <= startAt <= reportedAt` and updating the explanatory UI copy when the original report changes.
+## Jank
 
-## Local development
+- `npm test` currently has one failing test: "resolver rejects future and pre-report completions." A completion before the report is still rejected, but by the `startAt` check first, so the error message the test matches on never shows up. I haven't fixed the test yet.
+- I wrote the resolve workflow and reviewed it by reading it. It has never run for real, because the plate is not finished.
+- The plate artwork and the rising bars are illustrations. Nothing is watching anyone eat, and no food recognition is involved.
 
-Use Node 24 or later and Python 3. No dependency installation is needed.
+## License
 
-```sh
-npm test
-npm run check
-npm run serve
-```
-
-Open http://localhost:4173. The GitHub Pages workflow runs tests and schema checks before publishing only the `site/` directory.
-
-## What “objective” means here
-
-The arithmetic is timestamp subtraction. A day is exactly 86,400 seconds. The start is approximate and explicitly identified as such. HTTP Date is an approximate server/CDN clock with second-level granularity, calibrated every minute when the page is visible. Device time is the fallback. A monotonic session clock prevents an ordinary clock correction from making the live display move backward. If a device clock starts far ahead and network calibration is unavailable, a reload after reconnecting re-establishes the anchor. A recorded resolution intentionally replaces the growing count with the actual reported completion time.
-
-The dashboard does not observe anyone eating. The plate artwork and tiny rising bars are illustrative. No camera access, food recognition, or actual magic is involved.
-
-## Files
-
-`site/incident.json` is the source of truth. `site/clock.js` contains pure date arithmetic. `site/app.js` handles rendering and data refresh. `scripts/resolve.mjs` validates owner updates. The workflows test and publish the static site using GitHub's [Pages workflow approach](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+None, all rights reserved.
