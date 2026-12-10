@@ -1,3 +1,4 @@
+import { bulletinAt } from './bulletin.js';
 import { createMonotonicClock, elapsedAt, splitDuration, milestoneAt, validateIncident, DAY_MS } from './clock.js';
 
 const $ = (id) => document.getElementById(id);
@@ -9,6 +10,7 @@ let clock;
 let source = 'Device clock fallback';
 let lastOffset = 0;
 let lastRenderedSecond = -1;
+let lastBulletin = '';
 let lastFrame = 0;
 let lastSync = 0;
 let checking = false;
@@ -67,6 +69,7 @@ function renderRecord() {
     document.querySelector('.event-log li:last-child .event-dot').classList.remove('pulse');
   }
   lastRenderedSecond = -1;
+  lastBulletin = '';
 }
 
 function updateHealth() {
@@ -133,6 +136,19 @@ const milestoneCopy = new Map([
   [365, 'One year. This is now an institution.'], [1000, 'A thousand days. Archaeology territory.'],
 ]);
 
+function renderBulletin(now) {
+  const bulletin = bulletinAt(incident, now);
+  const key = `${bulletin.kind}|${bulletin.day}`;
+  if (key === lastBulletin) return;
+  lastBulletin = key;
+  const time = incident.startAt.slice(11, 16);
+  $('bulletin').dataset.kind = bulletin.kind;
+  setText('bulletin-label', bulletin.label.toUpperCase());
+  setText('bulletin-issued', bulletin.kind === 'resolved' ? 'FINAL EDITION' : `NEW EDITION DAILY AT ${time} UTC`);
+  setText('bulletin-text', bulletin.text);
+  $('bulletin').hidden = false;
+}
+
 function render(force = false) {
   if (!incident || !clock) return;
   const now = clock.now();
@@ -149,6 +165,7 @@ function render(force = false) {
   setText('seconds', pad(parts.seconds));
   setText('total-seconds', number.format(second));
   setText('utc-clock', `${new Date(now).toISOString().slice(11, 19)} UTC`);
+  renderBulletin(now);
   const milestone = milestoneAt(elapsed);
   const targetDays = milestone.targetMs / DAY_MS;
   const percent = Math.floor(milestone.progress * 100);

@@ -6,7 +6,7 @@
   "description": "Disproportionate infrastructure for one unfinished plate.",
   "scripts": {
     "test": "node --test",
-    "check": "node --check site/app.js && node --check site/clock.js && node scripts/validate.mjs",
+    "check": "node --check site/app.js && node --check site/clock.js && node --check site/bulletin.js && node scripts/validate.mjs",
     "serve": "python3 -m http.server 4173 --directory site"
   },
   "engines": { "node": ">=24" }

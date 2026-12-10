@@ -15,6 +15,7 @@ The Magician reported that their last finished plate was "3 or 4 days ago," on S
 - The main number says **at least**, because the report was "3 or 4 days," so it counts from the conservative three-day bound. The time of day is just an anchor, and the site says so.
 - It keeps counting after you close the tab: the elapsed time comes from timestamps, not from a timer that has to stay open.
 - It syncs against the HTTP `Date` header of its own server, falls back to your device clock if that fails, and never lets a clock correction make the counter run backward.
+- A daily bulletin: one deadpan statement per day, picked from the day count (it changes when the big number does), with special lines on milestone days and a countdown to day 100.
 - Milestone forecasts, an incident chronology and a JSON export of the record. There is also a milliseconds field, which is pure theater.
 - There is no reset button. The only way to end the incident is an owner-only GitHub Actions workflow that validates the timestamp, commits it and redeploys the site. Future, malformed, pre-report and duplicate resolutions are refused.
 - Once resolved, the page freezes the final duration and switches to a resolved state. Tabs that are already open notice within a minute.
@@ -22,7 +23,7 @@ The Magician reported that their last finished plate was "3 or 4 days ago," on S
 
 ## How?
 
-`site/incident.json` is the whole database. `site/clock.js` does the date math, `site/app.js` renders it, and `scripts/resolve.mjs` is what the resolve workflow runs. GitHub Pages serves only the `site/` folder, after tests and a schema check pass.
+`site/incident.json` is the whole database. `site/clock.js` does the date math, `site/bulletin.js` picks the daily bulletin, `site/app.js` renders it, and `scripts/resolve.mjs` is what the resolve workflow runs. GitHub Pages serves only the `site/` folder, after tests and a schema check pass.
 
 ## Run it
 

@@ -71,6 +71,12 @@ h1 span{color:var(--muted)}
 .counter-bottom button:hover{color:#000}
 .counter-bottom :focus-visible{outline-color:var(--ink)}
 .tiny-cross{font-size:15px;line-height:1}
+.bulletin{margin-top:24px;border:1px solid var(--line);border-radius:3px;padding:16px 24px 24px;background:linear-gradient(135deg,#20271e5a,transparent)}
+.bulletin-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;letter-spacing:1.2px}
+.bulletin-head h2{margin:0;font-size:12px;font-weight:400;color:var(--accent)}
+.bulletin-head span{color:var(--muted)}
+.bulletin-text{margin:20px 0 0;max-width:44ch;font-size:clamp(22px,2.4vw,32px);font-weight:500;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+.bulletin:not([data-kind="rotation"]){border-color:var(--accent)}
 .ticker-band{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 36px;padding:25px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;letter-spacing:1.25px;color:#aab59f}
 .ticker-star{font-size:18px;color:var(--accent)}
 .telemetry-section{padding-top:45px}
