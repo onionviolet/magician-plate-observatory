@@ -60,7 +60,8 @@ test('resolver rejects future and pre-report completions', async () => withFixtu
   assert.notEqual(future.code, 0);
   assert.match(future.output, /cannot be in the future/);
 
-  const beforeReport = await resolveIn(root, '2026-09-18T06:49:19Z');
+  // Between the fixture's startAt (now - 4 days) and reportedAt (now - 2 minutes).
+  const beforeReport = await resolveIn(root, new Date(Date.now() - 60 * 60 * 1000).toISOString());
   assert.notEqual(beforeReport.code, 0);
   assert.match(beforeReport.output, /cannot be before reportedAt/);
 }));
